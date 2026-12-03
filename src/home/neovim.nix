@@ -300,6 +300,20 @@
       trouble.enable = true;
     };
 
+    extraPlugins = [
+      (pkgs.vimUtils.buildVimPlugin {
+        pname = "sops.nvim";
+        version = "unstable-26592d8";
+
+        src = pkgs.fetchFromGitHub {
+          owner = "trixnz";
+          repo = "sops.nvim";
+          rev = "26592d8fab2a4c133d2a5d95e90d2ba54eb3c018";
+          hash = "sha256-SXlI2M2BjNKEbReqTnNXITmryAboPjQJmq1IcgAMc5A=";
+        };
+      })
+    ];
+
     # Basic keymaps
     keymaps = [
       # Navigation
@@ -399,6 +413,8 @@
 
       # GraphQL
       graphql-language-service-cli
+
+      sops
     ];
 
     # Minimal extra config
