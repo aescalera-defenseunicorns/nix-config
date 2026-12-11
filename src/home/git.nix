@@ -30,13 +30,13 @@
         }
       ];
 
-      settings = {
-        signing = {
-          key = usersigningkey;
-          signByDefault = true;
-          format = "openpgp";
-        };
+      signing = {
+        key = usersigningkey;
+        signByDefault = true;
+        format = "openpgp";
+      };
 
+      settings = {
         init.defaultBranch = "main";
         push.autoSetupRemote = true;
         pull.rebase = true;
@@ -54,6 +54,7 @@
           # common aliases
           br = "branch";
           co = "checkout";
+          sw = "switch";
           st = "status";
           ls = "log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cn]\" --decorate";
           ll = "log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cn]\" --decorate --numstat";
